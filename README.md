@@ -55,4 +55,3 @@ WhatsApp buttons open a chat with a ready message. Nothing is sent automatically
 4. Serve the website over HTTPS. The sign-in cookie needs it in production.
 5. Keep `server/uploads` and `server/storage` on a permanent, backed-up disk.
 6. Demo data cannot be loaded in production. Create the first owner with `npm run create-owner --prefix server`.
-# travel-mate

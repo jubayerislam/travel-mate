@@ -1,0 +1,245 @@
+# Project: TravelMate – Travel Agency Management Platform
+
+Act as a Senior Full-Stack JavaScript Developer, UI/UX Designer, and Software Architect.
+
+Build a modern, professional, responsive **Travel Agency Management & Booking Platform** designed specifically for small and medium-sized travel agencies in Bangladesh.
+
+The platform should help travel agency owners manage tour packages, customers, bookings, payments, expenses, and business operations from a single dashboard.
+
+## 1. Technology Stack
+
+Use JavaScript throughout the project.
+
+**Frontend:**
+- React.js (latest stable version)
+- Next.js (App Router)
+- JavaScript (ES6+)
+- Tailwind CSS
+- Shadcn/UI
+- Lucide React Icons
+- React Hook Form
+- Zod Validation
+
+**Backend:**
+- Node.js
+- Express.js
+- JavaScript
+- REST API
+- JWT Authentication
+- bcrypt.js
+
+**Database:**
+- MongoDB
+- Mongoose ODM
+
+**Additional Tools:**
+- Recharts for analytics
+- Cloudinary for image uploads
+- PDF invoice generation
+- WhatsApp integration
+- Email notifications
+
+Do not use TypeScript, PHP, Laravel, or Python.
+
+## 2. Public Website
+
+Create an attractive customer-facing travel website with:
+
+- Modern homepage with attractive hero section
+- Destination search
+- Popular destinations
+- Featured tour packages
+- Package categories
+- Tour package details
+- Image galleries
+- Tour itinerary
+- Package pricing
+- Available seats and tour dates
+- Customer reviews and testimonials
+- About Us page
+- Contact page
+- FAQ section
+
+## 3. Booking System
+
+Customers should be able to:
+
+- Browse available tour packages
+- Select travel dates
+- Select number of travelers
+- Submit booking requests
+- Enter personal information
+- Upload necessary documents if required
+- Select payment methods
+- View booking status
+- Receive booking confirmation
+
+Booking statuses:
+- Pending
+- Confirmed
+- Cancelled
+- Completed
+
+## 4. Admin Dashboard
+
+Develop a professional admin dashboard with:
+
+**Dashboard Overview:**
+- Total bookings
+- Total customers
+- Total revenue
+- Pending payments
+- Monthly revenue charts
+- Recent bookings
+- Upcoming tours
+
+**Package Management:**
+- Create tour packages
+- Edit and delete packages
+- Upload multiple images
+- Manage package pricing
+- Manage tour dates
+- Set available seats
+- Manage destinations
+- Publish/unpublish packages
+
+**Booking Management:**
+- View all bookings
+- Approve or reject bookings
+- Update booking status
+- Manage customer information
+- Track advance and due payments
+- Generate booking invoices
+
+**Customer Management:**
+- Customer profiles
+- Booking history
+- Payment history
+- Contact information
+
+**Financial Management:**
+- Income tracking
+- Expense management
+- Advance payments
+- Due payments
+- Tour-wise profit and loss
+- Monthly financial reports
+
+**Additional Features:**
+- Staff management
+- Tour guide management
+- Notification management
+- Website settings
+- Business profile settings
+- Reports and analytics
+
+## 5. Payment Management
+
+Design the payment system to support:
+- Cash payments
+- Bank transfers
+- bKash
+- Nagad
+- Online payment gateway integration
+
+Allow partial payments and advance payments. Keep payment gateway integrations configurable.
+
+## 6. UI/UX Requirements
+
+Create a premium, clean, modern travel-inspired interface.
+
+Design guidelines:
+- Responsive design (Mobile, Tablet, Desktop)
+- Modern typography
+- Beautiful travel photography
+- Consistent spacing
+- Smooth animations
+- Attractive cards
+- Professional dashboard sidebar
+- Clean tables and data visualization
+- Light theme
+- User-friendly navigation
+
+Use a consistent design system and reusable components.
+
+## 7. Database Models
+
+Design appropriate MongoDB schemas for:
+
+- Users
+- Agencies
+- Customers
+- Packages
+- Destinations
+- Bookings
+- Payments
+- Expenses
+- Staff
+- Tour Guides
+- Reviews
+- Notifications
+- Settings
+
+Use proper references, validation, timestamps, and indexes.
+
+## 8. Security Requirements
+
+- JWT-based authentication
+- Secure password hashing
+- Role-based access control
+- Input validation
+- API authorization
+- Secure file uploads
+- Rate limiting
+- Environment variable configuration
+
+## 9. Development Architecture
+
+Use a clean, modular project structure.
+
+Separate:
+- Routes
+- Controllers
+- Services
+- Models
+- Middleware
+- Validators
+- Utilities
+- Reusable UI components
+
+Follow clean coding principles and maintainable architecture.
+
+## 10. Development Instructions
+
+Build this project in multiple phases.
+
+Phase 1: Project setup and UI design system.
+
+Phase 2: Public travel website.
+
+Phase 3: Authentication and admin dashboard.
+
+Phase 4: Tour package management.
+
+Phase 5: Booking and customer management.
+
+Phase 6: Payment and financial management.
+
+Phase 7: Reports, analytics, and notifications.
+
+Phase 8: Testing, optimization, and deployment.
+
+Important instructions:
+- Start with the complete project structure.
+- Build a polished frontend before implementing complex backend functionality.
+- Use realistic demo data.
+- Do not create non-functional buttons.
+- All forms must have proper validation.
+- Use reusable components.
+- Ensure all modules work together.
+- Make the application production-ready.
+- Do not put everything into a single file.
+
+The final result should look and feel like a professional commercial SaaS product, not a basic student project.
+
+Start by creating the project architecture, UI design system, and homepage. Then proceed module by module.

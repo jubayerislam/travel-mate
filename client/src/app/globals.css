@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* TravelMate design tokens: river green, shapla (water lily) magenta and clear daylight. */
+:root {
+  --background: #ffffff;
+  --foreground: #0a2b2a;
+  --card: #ffffff;
+  --card-foreground: #0a2b2a;
+  --popover: #ffffff;
+  --popover-foreground: #0a2b2a;
+  --primary: #0d4f4a;
+  --primary-foreground: #ffffff;
+  --secondary: #e2f0ec;
+  --secondary-foreground: #0d4f4a;
+  --muted: #f0f6f4;
+  --muted-foreground: #4b6361;
+  --accent: #c2185b;
+  --accent-foreground: #ffffff;
+  --destructive: #b3261e;
+  --success: #18704c;
+  --border: #d2e0dc;
+  --input: #aec4bf;
+  --ring: #0d7a70;
+  --star: #eda80c;
+  --ink: #08312f;
+  --ink-raised: #0f4743;
+  --thread: #a9cdc3;
+  --petal: #ff8ab5;
+  --chart-1: #0d7a70;
+  --chart-2: #d0578a;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-body), system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-star: var(--star);
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-thread: var(--thread);
+  --color-petal: var(--petal);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+@layer base {
+  * { @apply border-border outline-ring; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3 { @apply font-display font-bold tracking-[-0.015em] text-balance; font-stretch: 88%; }
+  ::selection { background: var(--accent); color: #fff; }
+  button:not(:disabled), [role='button'], select { cursor: pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2; }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12; }
+@utility section { @apply py-16 sm:py-24; }
+@utility title { @apply text-4xl leading-[1.02] sm:text-5xl lg:text-6xl; }
+/* Bangla display lettering. The line height leaves room for vowel signs above and below. */
+@utility bn { font-weight: 800; line-height: 1.15; letter-spacing: 0; }
+
+/* The running stitch of a nakshi kantha: the one decorative line used across the site. */
+@utility stitch-x { height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 16px); }
+@utility stitch-y { width: 2px; background: repeating-linear-gradient(180deg, currentColor 0 9px, transparent 9px 16px); }
+
+/* Answers slide open where the browser supports it, and simply appear elsewhere. */
+.faq { interpolate-size: allow-keywords; }
+.faq::details-content { height: 0; overflow: clip; transition: height 0.35s ease-out, content-visibility 0.35s allow-discrete; }
+.faq[open]::details-content { height: auto; }
+
+/* Hero scene. The photo is a stage sized to cover the section and anchored on the boat and the
+   horizon. The word sits between the full photo and a copy of it with the sky removed. */
+.scene { container-type: size; }
+.scene-stage {
+  --w: calc(max(100cqw, 177.78cqh) * 1.32);
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+  left: clamp(100cqw - var(--w), 50cqw - var(--w) * 0.454, 0px);
+  top: clamp(100cqh - var(--w) * 0.5625, 55cqh - var(--w) * 0.309, 0px);
+}
+.scene-word {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 45cqh;
+  text-align: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 37cqw;
+  line-height: 0.86;
+  animation: rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (min-width: 640px) {
+  .scene-stage { left: clamp(100cqw - var(--w), 61cqw - var(--w) * 0.454, 0px); }
+  .scene-word { font-size: min(21.4cqw, 58cqh); }
+}
+@keyframes rise { from { transform: translateY(75%); } }
+@keyframes board { from { opacity: 0; transform: translateY(-46px); } }
+@keyframes bob { 50% { transform: translateY(5px) rotate(0.6deg); } }
+@keyframes sew { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
